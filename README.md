@@ -4,9 +4,10 @@ Extension Chrome nhỏ: bấm icon để xem trang đang mở được xây bằ
 
 ## Cài
 
-1. Mở `chrome://extensions`, bật **Developer mode**.
-2. Bấm **Load unpacked**, chọn thư mục này.
-3. Mở một website rồi bấm icon của extension.
+1. Tải code về: `git clone https://github.com/mtri-git/techstack-detector.git`
+2. Mở `chrome://extensions`, bật **Developer mode**.
+3. Bấm **Load unpacked**, chọn thư mục vừa tải.
+4. Mở một website rồi bấm icon của extension.
 
 Không cần build. Sửa code xong thì bấm nút reload của extension trong `chrome://extensions`.
 
@@ -43,4 +44,4 @@ Test: `npm test`
 
 ## Giấy phép
 
-Bộ mẫu lấy từ [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer), giấy phép GPL-3.0 (`src/data/LICENSE`). Logo là nhãn hiệu của chủ sở hữu tương ứng; một phần lấy từ Simple Icons (CC0). Preact (MIT) và htm (Apache-2.0) nằm trong `src/vendor/`. Nếu phát hành extension này cho người khác thì phải theo GPL-3.0.
+GPL-3.0, xem `LICENSE`. Bộ mẫu lấy từ [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer), giấy phép GPL-3.0 (`src/data/LICENSE`). Logo là nhãn hiệu của chủ sở hữu tương ứng; một phần lấy từ Simple Icons (CC0). Preact (MIT) và htm (Apache-2.0) nằm trong `src/vendor/`.
