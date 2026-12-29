@@ -1,0 +1,10 @@
+{
+  "name": "techstack-detector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "update-data": "node tools/build-data.mjs"
+  },
+  "license": "GPL-3.0"
+}

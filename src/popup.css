@@ -1,0 +1,84 @@
+/* Trung tính như công cụ inspector: logo tạo màu, xanh dương chỉ dành cho chỗ bấm được và mục đang chọn. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #11181f);
+  --ink: light-dark(#172333, #eff5fb);
+  --muted: light-dark(#526174, #aabacc);
+  --line: light-dark(#e2e8f0, #2b3947);
+  --hover: light-dark(#f1f5f9, #1c2732);
+  --selected: light-dark(#e4f0ff, #193554);
+  --accent: light-dark(#0759b5, #83c3ff);
+  --control: light-dark(#718096, #8294a6);
+  --plate: light-dark(transparent, #fff); /* nền tối cần lót trắng cho logo đen như Next.js */
+}
+* { box-sizing: border-box; }
+/* scroll-padding: mục được focus bằng bàn phím không bị phần đầu và cuối dính lại che mất */
+html { scrollbar-width: thin; scroll-padding-block: 76px 64px; }
+body { width: 400px; margin: 0; background: var(--paper); color: var(--ink); font: 13px/1.4 system-ui, sans-serif; }
+/* Cuộn cả trang, đầu và cuối dính lại: chỉ có một thanh cuộn dù Chrome cho popup cao bao nhiêu. */
+#app { display: flex; flex-direction: column; min-height: 320px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+header { position: sticky; top: 0; z-index: 1; padding: 12px 16px 11px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; gap: 12px; }
+h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 1.35; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#status { margin: 1px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.copy { flex: none; padding: 5px 12px; border: 0; border-radius: 5px; background: var(--selected); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+.copy:hover { background: var(--accent); color: var(--paper); }
+.copy:focus-visible { outline-offset: 2px; }
+.bar { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; transition: opacity .4s .2s; }
+.bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform .15s; }
+.bar.busy i { width: 35%; animation: slide 1.1s ease-in-out infinite alternate; }
+.bar.done { opacity: 0; }
+@keyframes slide { from { margin-left: 0; } to { margin-left: 65%; } }
+
+main { flex: 1; padding: 12px 8px 16px; }
+.filter { display: block; width: calc(100% - 16px); height: 32px; margin: 0 8px 14px; padding: 0 10px; border: 1px solid var(--control); border-radius: 5px; background: var(--paper); }
+.filter::placeholder { color: var(--muted); opacity: 1; }
+h2, summary { margin: 0; padding: 0 8px 4px; font-size: 12px; line-height: 16px; font-weight: 600; }
+section + section { margin-top: 14px; }
+
+/* dense: phần bằng chứng chiếm trọn hàng, ô kế tiếp lấp vào chỗ trống bên cạnh */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+.tech { display: flex; align-items: center; gap: 8px; min-width: 0; height: 34px; padding: 0 8px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
+.tech:hover { background: var(--hover); }
+.tech[aria-expanded="true"] { border-radius: 5px 5px 0 0; background: var(--selected); box-shadow: inset 0 -2px var(--accent); }
+.logo { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--plate); overflow: hidden; }
+.logo img { width: 18px; height: 18px; object-fit: contain; }
+.letter { background: var(--hover); font-size: 12px; font-weight: 600; }
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Thiếu chỗ thì phiên bản co lại trước, tên giữ nguyên lâu nhất có thể. */
+.version { flex: 0 100 auto; min-width: 36px; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.evidence { grid-column: 1 / -1; margin: 0 0 8px; padding: 10px 12px 12px; border-radius: 0 0 5px 5px; background: var(--selected); font-size: 12px; line-height: 1.5; }
+.evidence p { margin: 0; color: var(--muted); }
+.evidence strong { color: var(--ink); font-weight: 600; }
+.evidence a { margin-left: 6px; color: var(--accent); text-underline-offset: 2px; }
+.evidence a:focus-visible { outline-offset: 2px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 8px 0 0; }
+dl + p { padding-top: 8px; }
+dt { max-width: 110px; color: var(--muted); overflow-wrap: anywhere; }
+dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+code { font: 12px/1.5 ui-monospace, Consolas, monospace; }
+
+.maybe { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; }
+.maybe > p, .note, .message { margin: 0; padding: 0 8px 6px; color: var(--muted); }
+.maybe > p, .note { font-size: 12px; }
+.note { padding-top: 10px; }
+.message { padding: 32px 24px; text-align: center; text-wrap: balance; font-size: 14px; }
+
+.ghost { pointer-events: none; }
+.ghost .logo, .ghost .name { background: var(--hover); }
+.ghost .name { width: 90px; height: 12px; border-radius: 4px; }
+
+footer { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); }
+label { display: flex; align-items: center; gap: 10px; padding: 9px 16px; cursor: pointer; }
+small { display: block; color: var(--muted); font-size: 12px; }
+[role="switch"] { appearance: none; flex: none; width: 32px; height: 18px; margin: 0; padding: 2px; border-radius: 9px; background: var(--control); cursor: pointer; transition: background .15s; }
+[role="switch"]::before { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); transition: transform .15s; }
+[role="switch"]:checked { background: var(--accent); }
+[role="switch"]:checked::before { transform: translateX(14px); }
+[role="switch"]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
